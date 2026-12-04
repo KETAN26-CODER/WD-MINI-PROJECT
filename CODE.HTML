@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ketan's Book Mart</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #10111d;
+            color: white;
+        }
+
+        /* Navigation Bar */
+        header {
+            background-color: #1b1c2e;
+            padding: 25px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #303143;
+        }
+
+        .logo {
+            font-family: Georgia, serif;
+            font-size: 27px;
+            font-weight: bold;
+            color: #ffffff;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        nav a {
+            color: #b9bdd0;
+            text-decoration: none;
+            font-size: 17px;
+        }
+
+        nav a:hover {
+            color: #e9b94c;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+        }
+
+        .cart-btn {
+            background-color: #e9b94c;
+            color: #171717;
+            padding: 15px 23px;
+            border-radius: 6px;
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        /* Hero Section */
+        .hero {
+            background-color: #35417f;
+            min-height: 535px;
+            padding: 65px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .hero-content {
+            width: 50%;
+        }
+
+        .hero h1 {
+            font-family: Georgia, serif;
+            font-size: 70px;
+            line-height: 1.15;
+            margin-bottom: 25px;
+            max-width: 550px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            line-height: 1.7;
+            color: #f0f0f5;
+            max-width: 520px;
+            margin-bottom: 28px;
+        }
+
+        .browse-btn {
+            background-color: #e9b94c;
+            color: #171717;
+            padding: 16px 23px;
+            font-size: 17px;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+
+        .browse-btn:hover,
+        .cart-btn:hover,
+        .add-btn:hover {
+            background-color: #ffd36b;
+        }
+
+        /* Decorative Books */
+        .hero-books {
+            width: 45%;
+            height: 290px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            border-bottom: 14px solid #e9b94c;
+            gap: 5px;
+        }
+
+        .hero-book {
+            width: 52px;
+            border-radius: 5px 5px 0 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: inset 5px 0 rgba(0,0,0,0.12);
+        }
+
+        .hero-book span {
+            writing-mode: vertical-rl;
+            font-family: Georgia, serif;
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .book1 { height: 255px; background: #904536; }
+        .book2 { height: 215px; background: #477e7b; }
+        .book3 { height: 280px; background: #754064; }
+        .book4 { height: 240px; background: #426a40; }
+        .book5 { height: 205px; background: #896329; }
+        .book6 { height: 267px; background: #384b6c; }
+        .book7 { height: 225px; background: #4268a5; }
+        .book8 { height: 287px; background: #62509a; }
+        .book9 { height: 246px; background: #465343; }
+
+        /* Books Section */
+        .books-section {
+            padding: 55px 7%;
+            scroll-margin-top: 20px;
+        }
+
+        .books-section h2 {
+            font-family: Georgia, serif;
+            font-size: 36px;
+            margin-bottom: 30px;
+        }
+
+        /* Search and Sort */
+        .search-area {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+
+        .search-area input {
+            flex: 1;
+            padding: 17px;
+            background-color: #1b1c2e;
+            border: 1px solid #303143;
+            border-radius: 6px;
+            color: white;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .search-area select {
+            width: 205px;
+            padding: 15px;
+            background-color: #1b1c2e;
+            color: white;
+            border: 1px solid #303143;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        /* Categories */
+        .categories {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+
+        .category-btn {
+            padding: 13px 20px;
+            background-color: transparent;
+            color: white;
+            border: 1px solid #303143;
+            border-radius: 30px;
+            font-size: 16px;
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            background-color: #f1f1f5;
+            color: #171717;
+        }
+
+        /* Book Cards */
+        .book-container {
+            display: grid;
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            gap: 25px 23px;
+        }
+
+        .book-card {
+            min-width: 0;
+        }
+
+        .book-cover {
+            height: 285px;
+            padding: 22px 20px;
+            border-radius: 0 9px 9px 0;
+            border-left: 9px solid rgba(0,0,0,0.12);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            margin-bottom: 13px;
+        }
+
+        .book-cover h3 {
+            font-family: Georgia, serif;
+            font-size: 22px;
+            line-height: 1.2;
+        }
+
+        .cover-line {
+            height: 2px;
+            background-color: rgba(255,255,255,0.55);
+            margin-bottom: 10px;
+        }
+
+        .book-cover p {
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        .cover1 { background: #914737; }
+        .cover2 { background: #477c78; }
+        .cover3 { background: #713b65; }
+        .cover4 { background: #466b41; }
+        .cover5 { background: #89652b; }
+        .cover6 { background: #394769; }
+        .cover7 { background: #4266a1; }
+        .cover8 { background: #62509b; }
+        .cover9 { background: #50453d; }
+        .cover10 { background: #5b3434; }
+
+        .book-title {
+            font-family: Georgia, serif;
+            font-size: 20px;
+            margin-bottom: 9px;
+            line-height: 1.2;
+        }
+
+        .book-author {
+            color: #b8bed2;
+            font-size: 15px;
+            line-height: 1.7;
+            min-height: 65px;
+        }
+
+        .book-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .price {
+            font-size: 17px;
+            font-weight: bold;
+        }
+
+        .add-btn {
+            background-color: #e9b94c;
+            color: #171717;
+            padding: 12px 17px;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .no-results {
+            display: none;
+            color: #b8bed2;
+            font-size: 18px;
+            padding: 30px 0;
+        }
+
+        /* Why Us */
+        .why-section {
+            background-color: #1b1c2e;
+            padding: 55px 7%;
+            text-align: center;
+        }
+
+        .why-section h2,
+        .contact-section h2 {
+            font-family: Georgia, serif;
+            font-size: 35px;
+            margin-bottom: 20px;
+        }
+
+        .why-section p {
+            color: #b8bed2;
+            font-size: 17px;
+            line-height: 1.8;
+            max-width: 700px;
+            margin: auto;
+        }
+
+        /* Contact */
+        .contact-section {
+            padding: 55px 7%;
+            text-align: center;
+        }
+
+        .contact-section p {
+            color: #b8bed2;
+            margin: 12px 0;
+        }
+
+        footer {
+            background-color: #1b1c2e;
+            text-align: center;
+            padding: 22px;
+            color: #b8bed2;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1100px) {
+            .book-container {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+
+            .hero h1 {
+                font-size: 55px;
+            }
+        }
+
+        @media (max-width: 700px) {
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-content,
+            .hero-books {
+                width: 100%;
+            }
+
+            .hero h1 {
+                font-size: 43px;
+            }
+
+            .hero-books {
+                transform: scale(0.85);
+            }
+
+            .book-container {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .search-area {
+                flex-direction: column;
+            }
+
+            .search-area select {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .book-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <div class="logo">Ketan's Book Mart</div>
+
+        <nav>
+            <a href="#books">Books</a>
+            <a href="#why">Why us</a>
+            <a href="#contact">Contact</a>
+            <button class="cart-btn" onclick="showCart()">
+                Cart (<span id="cart-count">0</span>)
+            </button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+
+        <div class="hero-content">
+            <h1>Your next favourite book is on our shelf.</h1>
+
+            <p>
+                Fiction, classics, children's stories and more,
+                picked for readers of every age.
+            </p>
+
+            <button class="browse-btn"
+                onclick="document.getElementById('books').scrollIntoView({behavior:'smooth'})">
+                Browse books
+            </button>
+        </div>
+
+        <div class="hero-books">
+            <div class="hero-book book1"><span>Malgudi Days</span></div>
+            <div class="hero-book book2"><span>Gitanjali</span></div>
+            <div class="hero-book book3"><span>Austen</span></div>
+            <div class="hero-book book4"><span>The Jungle Book</span></div>
+            <div class="hero-book book5"><span>Godaan</span></div>
+            <div class="hero-book book6"><span>Doyle</span></div>
+            <div class="hero-book book7"><span>Carroll</span></div>
+            <div class="hero-book book8"><span>The Guide</span></div>
+            <div class="hero-book book9"><span>Doyle</span></div>
+        </div>
+
+    </section>
+
+    <!-- Books Section -->
+    <section class="books-section" id="books">
+
+        <h2>Browse the shelves</h2>
+
+        <!-- Search and Sort -->
+        <div class="search-area">
+
+            <input type="text"
+                id="search"
+                placeholder="Search by title or author"
+                onkeyup="filterBooks()">
+
+            <select id="sort" onchange="sortBooks()">
+                <option value="featured">Featured</option>
+                <option value="low">Price: Low to High</option>
+                <option value="high">Price: High to Low</option>
+                <option value="name">Name: A to Z</option>
+            </select>
+
+        </div>
+
+        <!-- Categories -->
+        <div class="categories">
+
+            <button class="category-btn active" onclick="selectCategory('All', this)">All</button>
+
+            <button class="category-btn" onclick="selectCategory('Fiction', this)">Fiction</button>
+
+            <button class="category-btn" onclick="selectCategory('Poetry', this)">Poetry</button>
+
+            <button class="category-btn" onclick="selectCategory('Classics', this)">Classics</button>
+
+            <button class="category-btn" onclick="selectCategory('Children', this)">Children</button>
+
+            <button class="category-btn" onclick="selectCategory('Mystery', this)">Mystery</button>
+
+        </div>
+
+        <!-- Book Collection -->
+        <div class="book-container" id="book-container">
+
+            <!-- Book 1 -->
+            <div class="book-card" data-title="Malgudi Days" data-author="R. K. Narayan" data-category="Fiction" data-price="299">
+                <div class="book-cover cover1">
+                    <h3>Malgudi Days</h3>
+                    <div>
+                        <div class="cover-line"></div>
+                        <p>R. K. Narayan</p>
+                    </div>
+                </div>
+
+                <h3 class="book-title">Malgudi Days</h3>
+                <p class="book-author">R. K. Narayan · Fiction</p>
+
+                <div class="book-bottom">
+                    <span class="price">₹299</span>
+                    <button class="add-btn" onclick="addToCart('Malgudi Days',299)">Add</button>
+                </div>
+            </div>
+
+            <!-- Book 2 -->
+            <div class="book-card" data-title="Gitanjali" data-author="Rabindranath Tagore" data-category="Poetry" data-price="199">
+                <div class="book-cover cover2">
+                    <h3>Gitanjali</h3>
+                    <div>
+                        <div class="cover-line"></div>
+                        <p>Rabindranath Tagore</p>
+                    </div>
+                </div>
+
+                <h3 class="book-title">Gitanjali</h3>
+                <p class="book-author">Rabindranath Tagore · Poetry</p>
+
+                <div class="book-bottom">
+                    <span class="price">₹199</span>
+                    <button class="add-btn" onclick="addToCart('Gitanjali',199)">Add</button>
+                </div>
+            </div>
+
+            <!-- Book 3 -->
+            <div class="book-card" data-title="Pride and Prejudice" data-author="Jane Austen" data-category="Classics" data-price="249">
+                <div class="book-cover cover3">
+                    <h3>Pride and Prejudice</h3>
+                    <div>
+                        <div class="cover-line"></div>
+                        <p>Jane Austen</p>
+                    </div>
+                </div>
+
+                <h3 class="book-title">Pride and Prejudice</h3>
+                <p class="book-author">Jane Austen · Classics</p>
+
+                <div class="book-bottom">
+                    <span class="price">₹249</span>
+                    <button class="add-btn" onclick="addToCart('Pride and Prejudice',249)">Add</button>
+                </div>
+            </div>
+
+            <!-- Book 4 -->
+            <div class="book-card" data-title="The Jungle Book" data-author="Rudyard Kipling" data-category="Children" data-price="225">
+                <div class="book-cover cover4">
+                    <h3>The Jungle Book</h3>
+                    <div>
+                        <div class="cover-line"></div>
+                        <p>Rudyard Kipling</p>
+                    </div>
+                </div>
+
+                <h3 class="book-title">The Jungle Book</h3>
+                <p class="book-author">Rudyard Kipling · Children</p>
+
+                <div class="book-bottom">
+                    <span class="price">₹225</span>
+                    <button class="add-btn" onclick="addToCart('The Jungle Book',225)">Add</button>
+                </div>
+            </div>
+
+            <!-- Book 5 -->
+            <div class="book-card" data-title="Godaan" data-author="Munshi Premchand" data-category="Classics" data-price="275">
+                <div class="book-cover cover5">
+                    <h3>Godaan</h3>
+                    <div>
+                        <div class="cover-line"></div>
+                        <p>Munshi Premchand</p>
+                    </div>
+                </div>
+
+                <h3 class="book-title">Godaan</h3>
+                <p class="book-author">Munshi Premchand · Classics</p>
+
+                <div class="book-bottom">
+                    <span class="price">₹275</span>
+                    <button class="add-btn" onclick="addToCart('Godaan',275)">Add</button>
+                </div>
+            </div>
+
+            <!-- Book 6 -->
+            <div class="book-card" data-title="The Adventures of Sherlock Holmes" data-author="Arthur Conan Doyle" data-category="Mystery" data-price="320">
+                <div class="book-cover cover6">
+                    <h3>The Adventures of Sherlock Holmes</h3>
+                    <div>
+                        <div class="cover-line"></div>
+                        <p>Arthur Conan Doyle</p>
+                    </div>
+                </div>
+
+                <h3 class="book-title">The Adventures of Sherlock Holmes</h3>
+                <p class="book-author">Arthur Conan Doyle · Mystery</p>
+
+                <div class="book-bottom">
+                    <span class="price">₹320</span>
+                    <button class="add-btn" onclick="addToCart('The Adventures of Sherlock Holmes',320)">Add</button>
+                </div>
+            </div>
+
+            <!-- Book 7 -->
+            <div class="book-card" data-title="Alice's Adventures in Wonderland" data-author="Lewis Carroll" data-category="Children" data-price="210">
+                <div class="book-cover cover7">
+                    <h3>Alice's Adventures in Wonderland</h3>
+                    <div>
+                        <div class="cover-line"></div>
+                        <p>Lewis Carroll</p>
+                    </div>
+                </div>
+
+                <h3 class="book-title">Alice's Adventures in Wonderland</h3>
+                <p class="book-author">Lewis Carroll · Children</p>
+
+                <div class="book-bottom">
+                    <span class="price">₹210</span>
+                    <button class="add-btn" onclick="addToCart('Alice Adventures in Wonderland',210)">Add</button>
+                </div>
+            </div>
+
+            <!-- Book 8 -->
+            <div class="book-card" data-title="The Guide" data-author="R. K. Narayan" data-category="Fiction" data-price="260">
+                <div class="book-cover cover8">
+                    <h3>The Guide</h3>
+                    <div>
+                        <div class="cover-line"></div>
+                        <p>R. K. Narayan</p>
+                    </div>
+                </div>
+
+                <h3 class="book-title">The Guide</h3>
+                <p class="book-author">R. K. Narayan · Fiction</p>
+
+                <div class="book-bottom">
+                    <span class="price">₹260</span>
+                    <button class="add-btn" onclick="addToCart('The Guide',260)">Add</button>
+                </div>
+            </div>
+
+            <!-- Book 9 -->
+            <div class="book-card" data-title="The Hound of the Baskervilles" data-author="Arthur Conan Doyle" data-category="Mystery" data-price="310">
+                <div class="book-cover cover9">
+                    <h3>The Hound of the Baskervilles</h3>
+                    <div>
+                        <div class="cover-line"></div>
+                        <p>Arthur Conan Doyle</p>
+                    </div>
+                </div>
+
+                <h3 class="book-title">The Hound of the Baskervilles</h3>
+                <p class="book-author">Arthur Conan Doyle · Mystery</p>
+
+                <div class="book-bottom">
+                    <span class="price">₹310</span>
+                    <button class="add-btn" onclick="addToCart('The Hound of the Baskervilles',310)">Add</button>
+                </div>
+            </div>
+
+            <!-- Book 10 -->
+            <div class="book-card" data-title="Frankenstein" data-author="Mary Shelley" data-category="Classics" data-price="290">
+                <div class="book-cover cover10">
+                    <h3>Frankenstein</h3>
+                    <div>
+                        <div class="cover-line"></div>
+                        <p>Mary Shelley</p>
+                    </div>
+                </div>
+
+                <h3 class="book-title">Frankenstein</h3>
+                <p class="book-author">Mary Shelley · Classics</p>
+
+                <div class="book-bottom">
+                    <span class="price">₹290</span>
+                    <button class="add-btn" onclick="addToCart('Frankenstein',290)">Add</button>
+                </div>
+            </div>
+
+        </div>
+
+        <p class="no-results" id="no-results">No books found. Try another search.</p>
+
+    </section>
+
+    <!-- Why Us Section -->
+    <section class="why-section" id="why">
+
+        <h2>Why Choose Us?</h2>
+
+        <p>
+            At Ketan's Book Mart, we believe every book has a story
+            waiting to be discovered. Explore a collection of fiction,
+            poetry, classics, mystery and children's books.
+            Find your next favourite book with us!
+        </p>
+
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+
+        <h2>Contact Us</h2>
+
+        <p>Welcome to Ketan's Book Mart!</p>
+        <p>For book enquiries and information, get in touch with us.</p>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Ketan's Book Mart. All Rights Reserved.</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+
+        let cart = [];
+        let selectedCategory = "All";
+
+        // Add Books to Cart
+        function addToCart(name, price) {
+
+            cart.push({
+                name: name,
+                price: price
+            });
+
+            document.getElementById("cart-count").innerText = cart.length;
+
+            alert(name + " added to your cart!");
+
+        }
+
+        // Display Cart
+        function showCart() {
+
+            if (cart.length === 0) {
+                alert("Your cart is empty!");
+                return;
+            }
+
+            let message = "Your Shopping Cart:\n\n";
+            let total = 0;
+
+            cart.forEach(function(item, index) {
+
+                message += (index + 1) + ". " + item.name +
+                    " - ₹" + item.price + "\n";
+
+                total += item.price;
+
+            });
+
+            message += "\nTotal Amount: ₹" + total;
+
+            alert(message);
+
+        }
+
+        // Category Filter
+        function selectCategory(category, button) {
+
+            selectedCategory = category;
+
+            let buttons = document.querySelectorAll(".category-btn");
+
+            buttons.forEach(function(btn) {
+                btn.classList.remove("active");
+            });
+
+            button.classList.add("active");
+
+            filterBooks();
+
+        }
+
+        // Search and Filter Books
+        function filterBooks() {
+
+            let searchText = document.getElementById("search").value.toLowerCase();
+
+            let books = document.querySelectorAll(".book-card");
+
+            let visibleCount = 0;
+
+            books.forEach(function(book) {
+
+                let title = book.dataset.title.toLowerCase();
+                let author = book.dataset.author.toLowerCase();
+                let category = book.dataset.category;
+
+                let matchesSearch =
+                    title.includes(searchText) ||
+                    author.includes(searchText);
+
+                let matchesCategory =
+                    selectedCategory === "All" ||
+                    category === selectedCategory;
+
+                if (matchesSearch && matchesCategory) {
+
+                    book.style.display = "block";
+                    visibleCount++;
+
+                } else {
+
+                    book.style.display = "none";
+
+                }
+
+            });
+
+            document.getElementById("no-results").style.display =
+                visibleCount === 0 ? "block" : "none";
+
+        }
+
+        // Sort Books
+        function sortBooks() {
+
+            let container = document.getElementById("book-container");
+
+            let books = Array.from(container.querySelectorAll(".book-card"));
+
+            let sortValue = document.getElementById("sort").value;
+
+            if (sortValue === "low") {
+
+                books.sort((a, b) =>
+                    Number(a.dataset.price) - Number(b.dataset.price)
+                );
+
+            } else if (sortValue === "high") {
+
+                books.sort((a, b) =>
+                    Number(b.dataset.price) - Number(a.dataset.price)
+                );
+
+            } else if (sortValue === "name") {
+
+                books.sort((a, b) =>
+                    a.dataset.title.localeCompare(b.dataset.title)
+                );
+
+            }
+
+            books.forEach(function(book) {
+                container.appendChild(book);
+            });
+
+        }
+
+    </script>
+
+</body>
+</html>\
